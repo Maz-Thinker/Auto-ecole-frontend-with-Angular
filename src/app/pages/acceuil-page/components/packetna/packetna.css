@@ -1,0 +1,153 @@
+/* services.css - Version corrigée */
+
+#service {
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    padding: 4rem 1.5rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    min-height: 100vh;
+}
+
+#service1 {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+    padding: 0 1rem;
+}
+
+#service1 h4 {
+    color: #3b82f6;
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+#service1 h4::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+    border-radius: 2px;
+}
+
+#service1 h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, #1e293b, #475569);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+#service1 p {
+    color: #64748b;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* CORRECTION 1 : Container flex avec wrap */
+#service2 {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap; /* ← ICI : permet le passage à la ligne */
+    gap: 2rem;
+    padding: 0 1rem;
+    justify-content: center; /* Centre les cartes */
+}
+
+/* CORRECTION 2 : Taille uniforme pour les cartes */
+app-service-card {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+    flex: 1 1 320px; /* ← ICI : taille flexible mais minimum 320px */
+    max-width: 380px; /* ← ICI : taille maximum */
+    min-width: 300px; /* ← ICI : taille minimum */
+    display: flex; /* Important pour l'uniformité */
+}
+
+/* Animation d'apparition */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+app-service-card:nth-child(1) { animation-delay: 0.1s; }
+app-service-card:nth-child(2) { animation-delay: 0.2s; }
+app-service-card:nth-child(3) { animation-delay: 0.3s; }
+app-service-card:nth-child(4) { animation-delay: 0.4s; }
+app-service-card:nth-child(5) { animation-delay: 0.5s; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #service {
+        padding: 3rem 1rem;
+    }
+    
+    #service1 {
+        margin-bottom: 3rem;
+    }
+    
+    #service1 h2 {
+        font-size: 2.25rem;
+    }
+    
+    #service1 p {
+        font-size: 1rem;
+    }
+    
+    #service2 {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    app-service-card {
+        width: 100%;
+        max-width: 400px;
+        min-width: auto;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    app-service-card {
+        flex: 1 1 calc(50% - 2rem); /* 2 cartes par ligne */
+        max-width: calc(50% - 2rem);
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1399px) {
+    app-service-card {
+        flex: 1 1 calc(33.333% - 2rem); /* 3 cartes par ligne */
+        max-width: calc(33.333% - 2rem);
+    }
+}
+
+@media (min-width: 1400px) {
+    app-service-card {
+        flex: 1 1 calc(25% - 2rem); /* 4 cartes par ligne */
+        max-width: calc(25% - 2rem);
+    }
+}
+
+/* Effet hover sur le container */
+#service2:hover app-service-card:not(:hover) {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}

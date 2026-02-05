@@ -1,0 +1,501 @@
+/* ========== VARIABLES GLOBALES ========== */
+:root {
+  /* Couleurs */
+  --primary-blue: #2563eb;
+  --primary-dark: #1d4ed8;
+  --electric-blue: #3b82f6;
+  --emerald: #10b981;
+  --violet: #8b5cf6;
+  --dark: #1e293b;
+  --light: #f8fafc;
+  --gray: #64748b;
+  --gray-light: #e2e8f0;
+  --white: #ffffff;
+  
+  /* Ombres */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  
+  /* Bordures */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  
+  /* Transitions */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========== BODY CORRIGÉ POUR NAVBAR FIXE ========== */
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  padding: 20px;
+  padding-top: 80px !important; /* Compensation pour navbar fixe */
+}
+
+/* ========== NAVBAR PRINCIPALE ========== */
+#nav {
+  /* Positionnement fixe */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  
+  /* Style */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 3rem;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+  box-shadow: var(--shadow-lg);
+  height: 80px; /* Hauteur fixe pour le calcul du padding-top */
+  
+  /* Reset styles */
+  margin: 0;
+  border-radius: 0;
+}
+
+/* Ligne décorative sous la navbar */
+#nav::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--electric-blue), transparent);
+  opacity: 0.5;
+}
+
+/* ========== SECTION LOGO ========== */
+#nav1 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Logo */
+#nav1 img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(37, 99, 235, 0.2));
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, #60a5fa, #a78bfa);
+  transition: var(--transition);
+}
+
+#nav1 img:hover {
+  transform: scale(1.05) rotate(5deg);
+  filter: drop-shadow(0 6px 8px rgba(37, 99, 235, 0.3));
+}
+
+/* Nom de l'auto-école */
+#nav1 h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--dark);
+  letter-spacing: -0.5px;
+  position: relative;
+  padding-bottom: 6px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#nav1 h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--electric-blue), transparent);
+  border-radius: 2px;
+}
+
+/* ========== MENU DESKTOP ========== */
+#nav2 {
+  display: flex;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+/* Liens du menu */
+#nav2 a {
+  text-decoration: none;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Effet de vague sur hover */
+#nav2 a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.15), transparent);
+  transition: var(--transition-slow);
+}
+
+#nav2 a:hover::before {
+  left: 100%;
+}
+
+/* Hover state */
+#nav2 a:hover {
+  color: var(--primary-blue);
+  background: rgba(59, 130, 246, 0.08);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Lien actif (Accueil) */
+#nav2 a:nth-child(1) {
+  color: var(--primary-blue);
+  background: rgba(59, 130, 246, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.2);
+}
+
+#nav2 a:nth-child(1):hover {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--primary-blue);
+}
+
+/* ========== BOUTON DESKTOP ========== */
+#nav3 .desktop-btn {
+  /* Style */
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+  color: var(--white) !important;
+  border: none;
+  padding: 0.9rem 2.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: var(--transition);
+  
+  /* Effets */
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Effet de brillance */
+#nav3 .desktop-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: var(--transition-slow);
+}
+
+#nav3 .desktop-btn:hover::before {
+  left: 100%;
+}
+
+/* Hover state */
+#nav3 .desktop-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+  background: linear-gradient(135deg, var(--primary-dark), var(--violet));
+}
+
+/* Active state */
+#nav3 .desktop-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3);
+}
+
+/* ========== BOUTON BURGER (MOBILE) ========== */
+#nav3 .burger-btn {
+  /* Style */
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--primary-blue);
+  
+  /* Layout */
+  display: none; /* Caché par défaut */
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: var(--radius-sm);
+  
+  /* Transition */
+  transition: var(--transition);
+}
+
+/* Hover state */
+#nav3 .burger-btn:hover {
+  background: rgba(59, 130, 246, 0.1);
+  transform: scale(1.1);
+}
+
+/* ========== MENU MOBILE ========== */
+.mobile-menu {
+  /* Positionnement */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  
+  /* Style */
+  background: #ffffff !important; /* BLANC PUR */
+  backdrop-filter: none !important; /* ENLÈVE LE BLUR */
+  -webkit-backdrop-filter: none !important;
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow-xl);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  
+  /* Layout */
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  z-index: 999;
+  
+  /* Animation */
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Liens mobiles */
+.mobile-menu a {
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 1.3rem;
+  padding: 1.2rem;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+  background: rgba(59, 130, 246, 0.05);
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Hover state */
+.mobile-menu a:hover {
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--primary-blue);
+  transform: translateX(8px);
+}
+
+/* Bouton mobile */
+.mobile-menu button {
+  background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+  color: var(--white);
+  border: none;
+  padding: 1.2rem;
+  border-radius: var(--radius-lg);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+.mobile-menu button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+  background: linear-gradient(135deg, var(--primary-dark), var(--violet));
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* Tablet (768px - 1024px) */
+@media (max-width: 1024px) {
+  #nav {
+    padding: 1.25rem 2rem;
+    height: 90px;
+  }
+  
+  body {
+    padding-top: 90px !important;
+  }
+  
+  #nav1 h2 {
+    font-size: 1.6rem;
+  }
+  
+  #nav1 img {
+    width: 60px;
+    height: 60px;
+  }
+  
+  #nav2 {
+    gap: 1.5rem;
+  }
+  
+  #nav2 a {
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Mobile (≤ 768px) */
+@media (max-width: 768px) {
+  /* Navbar */
+  #nav {
+    padding: 1rem 1.5rem;
+    height: 80px;
+  }
+  
+  body {
+    padding-top: 80px !important;
+  }
+  
+  /* Logo */
+  #nav1 img {
+    width: 55px;
+    height: 55px;
+  }
+  
+  #nav1 h2 {
+    font-size: 1.4rem;
+  }
+  
+  /* Cacher menu desktop */
+  #nav2 {
+    display: none !important;
+  }
+  
+  /* Cacher bouton desktop */
+  #nav3 .desktop-btn {
+    display: none !important;
+  }
+  
+  /* Afficher bouton burger */
+  #nav3 .burger-btn {
+    display: flex !important;
+    font-size: 1.8rem;
+    width: 50px;
+    height: 50px;
+  }
+  
+  /* Menu mobile */
+  .mobile-menu {
+    padding: 2rem 1.5rem;
+  }
+  
+  .mobile-menu a {
+    font-size: 1.2rem;
+    padding: 1rem;
+  }
+  
+  .mobile-menu button {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Petit mobile (≤ 480px) */
+@media (max-width: 480px) {
+  #nav {
+    padding: 0.75rem 1rem;
+    height: 75px;
+  }
+  
+  body {
+    padding-top: 75px !important;
+  }
+  
+  #nav1 h2 {
+    font-size: 1.2rem;
+  }
+  
+  #nav1 img {
+    width: 50px;
+    height: 50px;
+  }
+  
+  #nav3 .burger-btn {
+    font-size: 1.6rem;
+    width: 45px;
+    height: 45px;
+  }
+  
+  .mobile-menu {
+    padding: 1.5rem 1rem;
+  }
+  
+  .mobile-menu a {
+    font-size: 1.1rem;
+    padding: 0.9rem;
+  }
+}
+
+/* Très petit mobile (≤ 360px) */
+@media (max-width: 360px) {
+  #nav1 h2 {
+    font-size: 1.1rem;
+  }
+  
+  #nav1 img {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+/* ========== ACCESSIBILITÉ ========== */
+#nav3 .burger-btn:focus,
+#nav3 .desktop-btn:focus,
+#nav2 a:focus,
+.mobile-menu a:focus,
+.mobile-menu button:focus {
+  outline: 2px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+/* ========== TRANSITION SMOOTH POUR BODY PADDING ========== */
+body {
+  transition: padding-top 0.3s ease;
+}

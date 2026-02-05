@@ -1,0 +1,181 @@
+/* === STYLES DE BASE === */
+#acceuil {
+  display: flex;
+  gap: 100px;
+  align-items: center;
+  
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 80vh;
+}
+
+/* === PARTIE GAUCHE - CONTENU === */
+#acceuil1 {
+  flex: 0.6;
+}
+
+/* Titre principal */
+#acceuil1 h2:first-of-type {
+  font-size: 3rem;
+  color: #1e293b;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+/* Description */
+#acceuil1 h3 {
+  font-size: 1.25rem;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+/* Liste des avantages */
+#acceuil11 {
+  margin: 30px 0 40px;
+}
+
+#acceuil11 p {
+  font-size: 1.1rem;
+  color: #334155;
+  padding: 12px 0;
+  padding-left: 20px;
+  border-left: 4px solid #2563eb;
+  margin: 10px 0;
+  transition: all 0.3s ease;
+}
+
+#acceuil11 p:hover {
+  background: #f8fafc;
+  padding-left: 25px;
+  border-left-color: #1d4ed8;
+}
+
+/* Statistiques */
+#acceuil12 {
+  display: flex;
+  flex-direction: row;
+  gap:8px;
+
+}
+#acceuil12 p:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px -3px rgba(37, 99, 235, 0.2);
+  border-color: #2563eb;
+}
+
+#acceuil12 p {
+  background: white;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 1rem;
+  color: #2563eb;
+  border: 2px solid #e2e8f0;
+  font-weight: 600;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  
+}
+
+/* === PARTIE DROITE - IMAGE === */
+#acceuil2 {
+  flex: 0.4;
+  display: flex;
+  justify-content: center;
+}
+
+#acceuil2 img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+#acceuil2 img:hover {
+  transform: scale(1.02);
+}
+
+/* === RESPONSIVE ROBUSTE === */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  #acceuil {
+    gap: 40px;
+    padding: 50px 30px;
+  }
+  
+  #acceuil1 h2:first-of-type {
+    font-size: 2.5rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  #acceuil {
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  
+  #acceuil1, #acceuil2 {
+    flex: 1;
+    width: 100%;
+  }
+  
+  #acceuil1 h2:first-of-type {
+    font-size: 2.2rem;
+  }
+  
+  #acceuil1 h3 {
+    font-size: 1.15rem;
+  }
+  
+  #acceuil11 p {
+    border-left: none;
+    border-bottom: 3px solid #2563eb;
+    padding-left: 0;
+    padding-bottom: 15px;
+  }
+  
+  #acceuil11 p:hover {
+    padding-left: 0;
+    padding-bottom: 18px;
+  }
+  
+  #acceuil12 {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  #acceuil12 p {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+/* Petit mobile */
+@media (max-width: 480px) {
+  #acceuil {
+    padding: 30px 15px;
+  }
+  
+  #acceuil1 h2:first-of-type {
+    font-size: 1.8rem;
+  }
+  
+  #acceuil1 h3 {
+    font-size: 1rem;
+  }
+  
+  #acceuil11 p {
+    font-size: 1rem;
+  }
+  
+  #acceuil12 p {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,43 @@
+<div id="page">
+    <div id="gauche">
+        <h2>Bienvenue chez Auto Ecole Karim</h2>
+        <h4>Avec nos moniteurs patients et nos méthodes éprouvées, votre réussite est entre de bonnes mains</h4>
+
+    </div>
+
+    <div id="droite">
+        <div id="login">
+
+            <div id="email">
+              <label>Email</label>
+              <input [formControl]="emailControl" type="email" placeholder="a@gmail.com">
+                @if(controller1){
+                    <p style="color: #dc2626">{{ch1}}</p>
+                }
+            </div>
+
+            <div id="mdp">
+                <label>Mot de Passe</label>
+                <input [formControl]="mdpControl" type="password" placeholder="........">
+                 @if(controller2){
+                    <p style="color: #dc2626">{{ch2}}</p>
+                }
+              
+
+            </div>
+             @if(controller3){
+                    <p style="color: #dc2626">{{ch3}}</p>
+               }
+            <div>
+              <button (click)="login()">Connexion</button>
+              <button (click)="reset()">Réinitialiser</button>
+              <button (click)="signUp()">S'inscrire</button>
+            </div>
+             
+
+
+        </div>
+        
+
+    </div>
+</div>

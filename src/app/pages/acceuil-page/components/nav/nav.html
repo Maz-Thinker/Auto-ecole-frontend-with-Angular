@@ -1,0 +1,46 @@
+@if (isMobile == false) {
+    <!-- Version Desktop -->
+    <div id="nav">
+        <div id="nav1">
+            <img src="logo.png" alt="Logo Auto Ecole">
+            <h2>Auto Ecole Karim</h2>
+        </div>
+            
+        <div id="nav2">
+            <a (click)="goTo('p1')">Accueil</a>
+            <a (click)="goTo('p2')">À propos</a>
+            <a (click)="goTo('p3')">Nos Tarifs</a>
+            <a (click)="goTo('p4')">Contact</a>
+        </div>
+            
+        <div id="nav3">
+            <button class="desktop-btn" (click)="logOut()">Log Out</button>
+        </div>
+    </div>
+}
+@else {
+    <!-- Version Mobile -->
+    <div id="nav">
+        <div id="nav1">
+            <img src="logo.png" alt="Logo Auto Ecole">
+            <h2>Auto Ecole Karim</h2>
+        </div>
+        
+        <div id="nav3">
+            <button class="burger-btn" (click)="toggleMenu()">
+                {{ menuOpen ? '✕' : '☰' }}
+            </button>
+        </div>
+        
+        <!-- Menu Mobile -->
+        @if (menuOpen) {
+            <div class="mobile-menu">
+                <a (click)="goTo('p1')">Accueil</a>
+                <a (click)="goTo('p2')">À propos</a>
+                <a (click)="goTo('p3')">Nos Tarifs</a>
+                <a (click)="goTo('p4')">Contact</a>
+                <button class="mobile-btn">Book Now</button>
+            </div>
+        }
+    </div>
+}

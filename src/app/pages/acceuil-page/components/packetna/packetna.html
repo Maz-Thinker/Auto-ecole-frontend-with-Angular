@@ -1,0 +1,16 @@
+<div id="service">
+    <div id="service1">
+        <h4>Nos Services</h4>
+        <h2>Choisis ton Parcours</h2>
+        <p>De débutants complets à conducteurs expérimentés, nous avons le cours parfait pour vous.</p>
+
+    </div>
+    <div id="service2">
+        @for(Pack of nosPacks;track Pack.titre){
+                <app-service-card  [Pack]="Pack"   (emetteur1)="delete($event)"></app-service-card>
+
+         }
+
+    </div>
+</div>
+

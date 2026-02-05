@@ -1,0 +1,470 @@
+/* ===== SECTION CONTACT MODERNE - VERSION RESPONSIVE CORRIGÉE ===== */
+#contact {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: white;
+    padding: 60px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box; /* Important pour calcul des tailles */
+}
+
+#contact::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #2563eb, #3b82f6, #8b5cf6);
+}
+
+#contact h2 {
+    width: 100%;
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #60a5fa, #8b5cf6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    position: relative;
+    padding-bottom: 15px;
+    box-sizing: border-box;
+}
+
+#contact h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, #60a5fa, #8b5cf6);
+    border-radius: 2px;
+}
+
+/* Partie générale - CORRECTION RESPONSIVE */
+.partie1 {
+    flex: 1;
+    min-width: 280px;
+    max-width: calc(33.333% - 30px); /* Calcul dynamique */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box; /* CORRECTION IMPORTANTE */
+    margin: 0; /* S'assurer qu'il n'y a pas de marges parasites */
+}
+
+.partie1:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Logo et nom */
+#partie11 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+#partie11 img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+}
+
+#partie11 h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #60a5fa;
+    margin: 0;
+}
+
+/* Description */
+.partie1 p {
+    color: #d1d5db;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin: 0;
+    flex-grow: 1;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Réseaux sociaux */
+#partie12 {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+#partie12 a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    flex-shrink: 0; /* Empêche le rétrécissement */
+}
+
+#partie12 a:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+#partie12 img {
+    width: 70%;
+    height: 70%;
+    filter: brightness(0.9);
+    transition: transform 0.3s ease;
+}
+
+#partie12 a:hover img {
+    transform: scale(1.15);
+    filter: brightness(1.2);
+}
+
+/* Style spécifique pour chaque réseau social */
+#partie12 a:nth-child(1):hover {
+    background: rgba(24, 119, 242, 0.2);
+    border-color: rgba(24, 119, 242, 0.3);
+}
+
+#partie12 a:nth-child(2):hover {
+    background: rgba(228, 64, 95, 0.2);
+    border-color: rgba(228, 64, 95, 0.3);
+}
+
+#partie12 a:nth-child(3):hover {
+    background: rgba(29, 161, 242, 0.2);
+    border-color: rgba(29, 161, 242, 0.3);
+}
+
+/* Titres des sections */
+.partie1 h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #f8fafc;
+    margin-bottom: 15px;
+    position: relative;
+    padding-bottom: 10px;
+    word-wrap: break-word;
+}
+
+.partie1 h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: #60a5fa;
+    border-radius: 2px;
+}
+
+/* Services */
+.partie1:nth-child(2) p {
+    color: #d1d5db;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    padding-left: 20px;
+    word-wrap: break-word;
+}
+
+.partie1:nth-child(2) p:last-child {
+    border-bottom: none;
+}
+
+.partie1:nth-child(2) p::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #60a5fa;
+    font-weight: bold;
+}
+
+.partie1:nth-child(2) p:hover {
+    color: white;
+    padding-left: 25px;
+    background: rgba(96, 165, 250, 0.05);
+    border-radius: 8px;
+    margin-left: -10px;
+    padding-left: 30px;
+}
+
+/* Contact infos */
+.cl1 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+    border: 1px solid transparent;
+    box-sizing: border-box;
+}
+
+.cl1:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(96, 165, 250, 0.3);
+    transform: translateX(5px);
+}
+
+.cl1 img {
+    width: 28px;
+    height: 28px;
+    filter: brightness(0.9) contrast(1.1);
+    transition: all 0.3s ease;
+    flex-shrink: 0; /* Empêche le rétrécissement */
+}
+
+.cl1:hover img {
+    filter: brightness(1.2) contrast(1.2);
+    transform: scale(1.1);
+}
+
+.cl1 a {
+    color: #d1d5db;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    flex: 1;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.cl1 a:hover {
+    color: #60a5fa;
+    text-decoration: underline;
+}
+
+/* ========== RESPONSIVE DESIGN CORRIGÉ ========== */
+
+/* Tablettes */
+@media (max-width: 1024px) {
+    #contact {
+        gap: 30px;
+        padding: 50px 20px;
+    }
+    
+    .partie1 {
+        min-width: calc(50% - 20px); /* 2 colonnes */
+        max-width: calc(50% - 20px);
+    }
+}
+
+/* Tablettes moyennes */
+@media (max-width: 900px) {
+    #contact {
+        gap: 25px;
+        padding: 40px 15px;
+    }
+    
+    .partie1 {
+        min-width: calc(50% - 15px);
+        max-width: calc(50% - 15px);
+        padding: 20px;
+    }
+    
+    #contact h2 {
+        font-size: 2.2rem;
+    }
+}
+
+/* Mobiles et petites tablettes */
+@media (max-width: 768px) {
+    #contact {
+        flex-direction: column;
+        align-items: stretch; /* Évite le centrage forcé */
+        padding: 40px 15px;
+        gap: 25px;
+    }
+    
+    #contact h2 {
+        font-size: 2rem;
+        padding: 0 10px 15px 10px;
+    }
+    
+    .partie1 {
+        width: 100%;
+        min-width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+    
+    #partie12 {
+        justify-content: flex-start;
+    }
+}
+
+/* Petits mobiles */
+@media (max-width: 480px) {
+    #contact {
+        padding: 30px 10px;
+        gap: 20px;
+    }
+    
+    #contact h2 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+    }
+    
+    .partie1 {
+        padding: 20px 15px;
+        border-radius: 16px;
+    }
+    
+    .partie1 h3 {
+        font-size: 1.3rem;
+    }
+    
+    .cl1 {
+        padding: 12px;
+    }
+    
+    .cl1 a {
+        font-size: 0.95rem;
+    }
+    
+    /* Ajustements images mobiles */
+    #partie11 img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    #partie12 img {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .cl1 img {
+        width: 24px;
+        height: 24px;
+    }
+    
+    /* Ajustement des marges pour éviter le débordement */
+    .partie1:nth-child(2) p:hover {
+        margin-left: -5px;
+        padding-left: 25px;
+    }
+}
+
+/* Très petits mobiles */
+@media (max-width: 360px) {
+    #contact {
+        padding: 20px 8px;
+    }
+    
+    .partie1 {
+        padding: 15px 12px;
+        gap: 15px;
+    }
+    
+    #partie11 {
+        gap: 12px;
+    }
+    
+    #partie11 img {
+        width: 45px;
+        height: 45px;
+    }
+    
+    #partie11 h3 {
+        font-size: 1.3rem;
+    }
+    
+    .cl1 {
+        padding: 10px;
+        gap: 12px;
+    }
+    
+    #partie12 {
+        gap: 12px;
+    }
+    
+    #partie12 a {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* Animation d'apparition */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.partie1 {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.partie1:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.partie1:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* Effet de particules décoratives */
+#contact::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(96, 165, 250, 0.1) 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Assure que le contenu est au-dessus */
+#contact > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Correction supplémentaire pour empêcher tout débordement */
+* {
+    max-width: 100%;
+}
+
+html, body {
+    overflow-x: hidden;
+    width: 100%;
+    position: relative;
+}

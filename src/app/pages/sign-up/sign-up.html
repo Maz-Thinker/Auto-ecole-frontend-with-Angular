@@ -1,0 +1,158 @@
+<div id="page">
+    <div class="left-section">
+        <div class="welcome-content">
+            <h2>Bienvenue chez Auto Ecole Karim</h2>
+            <h4>Avec nos moniteurs patients et nos méthodes éprouvées, votre réussite est entre de bonnes mains</h4>
+        </div>
+    </div>
+
+    <div class="right-section">
+        <div class="signup-form">
+           
+            <div class="form-group">
+                <div class="fartass">
+                  <label for="nom">Nom </label>
+                  <input id="nom" [formControl]="nomControl" type="text" placeholder="Votre nom">
+                </div>
+                @if(nomControl.invalid && (nomControl.dirty || nomControl.touched)){
+                    <p class="error-message">
+                        @if(nomControl.hasError('required')){Le nom est obligatoire}
+                    </p>
+                }
+            </div>
+      
+
+            <!-- Prénom -->
+            <div class="form-group">
+                <div class="fartass">
+                  <label for="prenom">Prénom </label>
+                  <input id="prenom" [formControl]="prenomControl" type="text" placeholder="Votre prénom">
+                </div>
+                  @if(prenomControl.invalid && (prenomControl.dirty || prenomControl.touched)){
+                    <p class="error-message">
+                        @if(prenomControl.hasError('required')){Le prénom est obligatoire}
+                    </p>
+                }
+            </div>
+
+            <!-- Date de naissance -->
+            <div class="form-group">
+                <div class="fartass">
+                  <label for="dateNaissance">Date de naissance </label>
+                  <input id="dateNaissance" [formControl]="dateNaissanceControl" type="date">
+                </div>
+                  @if(dateNaissanceControl.invalid && (dateNaissanceControl.dirty || dateNaissanceControl.touched)){
+                    <p class="error-message">
+                        @if(dateNaissanceControl.hasError('required')){La date de naissance est obligatoire}
+                    </p>
+                }
+            </div>
+
+            <!-- Nationalité -->
+            <div class="form-group">
+                    <div class="fartass">    
+                        <label for="nationalite">Nationalité </label>
+                        <input id="nationalite" [formControl]="nationaliteControl" type="text" placeholder="Votre nationalité">
+                    </div>
+                        @if(nationaliteControl.invalid && (nationaliteControl.dirty || nationaliteControl.touched)){
+                    <p class="error-message">
+                        @if(nationaliteControl.hasError('required')){La nationalité est obligatoire}
+                    </p>
+                }
+            </div>
+
+            <!-- Adresse -->
+            <div class="form-group">
+                <div class="fartass">    
+                  <label for="adresse">Adresse </label>
+                  <input id="adresse" [formControl]="adresseControl" type="text" placeholder="Votre adresse complète">
+                </div>
+                  @if(adresseControl.invalid && (adresseControl.dirty || adresseControl.touched)){
+                    <p class="error-message">
+                        @if(adresseControl.hasError('required')){L'adresse est obligatoire}
+                    </p>
+                }
+            </div>
+
+            <!-- Téléphone -->
+            <div class="form-group">
+                  <div class="fartass"> 
+                    <label for="telephone">Téléphone </label>
+                    <input id="telephone" [formControl]="telephoneControl" type="tel" placeholder="Ex: 0612345678">
+                  </div>
+                    @if(telephoneControl.invalid && (telephoneControl.dirty || telephoneControl.touched)){
+                    <p class="error-message">
+                        @if(telephoneControl.hasError('required')){Le téléphone est obligatoire}
+                        @if(telephoneControl.hasError('minlength') || telephoneControl.hasError('maxlength') ){Le numere téléphone doit etre compose de 8 chiffres }
+                         @if(telephoneControl.hasError('pattern')){Le telephone doit etre numerique}
+                    </p>
+                }
+            </div>
+
+            <!-- CIN -->
+            <div class="form-group">
+                <div class="fartass"> 
+                 <label for="cin">Numéro de CIN </label>
+                 <input id="cin" [formControl]="cinControl" type="text" placeholder="Ex: AB123456">
+                </div>
+                 @if(cinControl.invalid && (cinControl.dirty || cinControl.touched)){
+                    <p class="error-message">
+                        @if(cinControl.hasError('required')){Le CIN est obligatoire}
+                        @if(cinControl.hasError('minlength') || cinControl.hasError('maxlength') ){Le numere de CIN doit etre compose de 8 chiffres }
+                        @if(cinControl.hasError('pattern')){Le CIN doit etre numerique}
+                    </p>
+                }
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                  <div class="fartass"> 
+                  <label for="email">Email </label>
+                  <input id="email" [formControl]="emailControl" type="email" placeholder="votre@email.com">
+                  </div>
+                  @if(emailControl.invalid && (emailControl.dirty || emailControl.touched)){
+                    <p class="error-message">
+                        @if(emailControl.hasError('required')){L'email est obligatoire}
+                        @if(emailControl.hasError('email')){Format d'email invalide}
+                    </p>
+                }
+            </div>
+
+            <!-- Mot de passe -->
+            <div class="form-group">
+                <div class="fartass"> 
+                <label for="mdp">Mot de passe </label>
+                <div class="password-container">
+                    <input id="mdp" [formControl]="mdpControl" [type]="showPassword ? 'text' : 'password'" placeholder="Minimum 8 caractères">
+                    <button type="button" class="toggle-password" (click)="togglePasswordVisibility()">
+                        @if(showPassword) {
+                            <span>👁️</span>
+                        } @else {
+                            <span>👁️‍🗨️</span>
+                        }
+                    </button>
+                </div>
+                </div>
+                @if(mdpControl.invalid && (mdpControl.dirty || mdpControl.touched)){
+                    <p class="error-message">
+                        @if(mdpControl.hasError('required')){Le mot de passe est obligatoire}
+                        @if(mdpControl.hasError('minlength')){Minimum 8 caractères}
+                    </p>
+                }
+            </div>
+            @if(test){
+               <p class="error-message1">{{ch}}</p>
+            }
+
+            <!-- Boutons -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-primary" (click)="signUp()">S'inscrire</button>
+                <button type="button" class="btn btn-secondary" (click)="reset()">Réinitialiser</button>
+                <button type="button" class="btn btn-primary" (click)="back()">Retour Log in</button>
+                
+                
+                
+            </div>
+        </div>
+    </div>
+</div>

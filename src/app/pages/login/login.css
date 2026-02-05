@@ -1,0 +1,401 @@
+/* ===== RESET COMPLET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* DÉSACTIVE TOUT SCROLL */
+    position: fixed; /* EMPÊCHE LE DÉFILEMENT */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== PAGE PRINCIPALE ===== */
+#page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+/* ===== PARTIE GAUCHE ===== */
+#gauche {
+    flex: 0 0 50%;
+    background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+#gauche::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    z-index: 0;
+}
+
+#gauche h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+}
+
+#gauche h4 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.5;
+    max-width: 400px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== PARTIE DROITE ===== */
+#droite {
+    flex: 0 0 50%;
+    background: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+    overflow: hidden;
+}
+
+/* ===== FORMULAIRE COMPACT ===== */
+#login {
+    background: white;
+   
+    border-radius: 16px;
+    padding: 2.5rem 2rem; /* RÉDUIT LE PADDING */
+    width: 450px;
+    max-width: 450px; /* RÉDUIT LA LARGEUR MAX */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    position: relative;
+}
+
+#login::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #7c3aed, #ec4899, #3b82f6);
+    border-radius: 16px 16px 0 0;
+}
+
+/* Groupes de formulaire */
+#email, #mdp {
+    margin-bottom: 1.25rem; /* RÉDUIT L'ESPACEMENT */
+}
+
+/* Labels */
+#email label, #mdp label {
+    display: block;
+    font-size: 0.8rem; /* PLUS PETIT */
+    font-weight: 600;
+    color: #00040a;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.3px;
+}
+
+/* Inputs */
+#email input, #mdp input {
+    width: 100%;
+    padding: 0.75rem 1rem; /* RÉDUIT LE PADDING */
+    font-size: 0.95rem;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    color: #435167;
+    transition: all 0.2s ease;
+}
+
+#email input:focus, #mdp input:focus {
+    outline: none;
+    border-color: #7c3aed;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+    color:#010915;
+}
+
+/* Conteneur boutons */
+#login > div:last-child {
+    display: flex;
+    gap: 0.6rem; /* RÉDUIT L'ESPACE */
+    margin-top: 1.75rem; /* RÉDUIT */
+}
+
+/* Boutons compacts */
+#login button {
+    flex: 1;
+    padding: 0.75rem 0.875rem; /* PLUS COMPACT */
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 70px;
+}
+
+/* Log in */
+#login button:first-child {
+    background: #7c3aed;
+    color: white;
+}
+
+#login button:first-child:hover {
+    background: #6d28d9;
+}
+
+/* Reset */
+#login button:nth-child(2) {
+    background: #f1f5f9;
+    color: #475569;
+    border: 2px solid #e2e8f0;
+}
+
+#login button:nth-child(2):hover {
+    background: #e2e8f0;
+}
+
+/* Sign up */
+#login button:last-child {
+    background: #3b82f6;
+    color: white;
+}
+
+#login button:last-child:hover {
+    background: #2563eb;
+}
+
+/* ===== RESPONSIVE - CORRIGÉ SANS SCROLL ===== */
+
+/* Tablette (1024px et moins) */
+@media (max-width: 1024px) {
+    #page {
+        flex-direction: column;
+        height: 100vh;
+        overflow: hidden;
+    }
+    
+    #gauche, #droite {
+        flex: none;
+        width: 100%;
+        height: 50vh; /* CHAQUE PARTIE PREND 50% DE LA HAUTEUR */
+        overflow: hidden;
+    }
+    
+    #gauche {
+        padding: 1.5rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    
+    #gauche h2 {
+        font-size: 1.8rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    #gauche h4 {
+        font-size: 0.95rem;
+        max-width: 90%;
+        margin: 0 auto;
+        line-height: 1.4;
+    }
+    
+    #droite {
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 50vh;
+    }
+    
+    #login {
+        max-width: 350px;
+        padding: 2rem 1.5rem;
+        margin: 0;
+        width: 450px;
+    }
+    
+    #login > div:last-child {
+        gap: 0.5rem;
+    }
+    
+    #login button {
+        padding: 0.7rem 0.75rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* Mobile (768px et moins) */
+@media (max-width: 768px) {
+    #gauche {
+        height: 40vh; /* RÉDUIT LA HAUTEUR */
+        padding: 1.25rem;
+    }
+    
+    #gauche h2 {
+        font-size: 1.5rem;
+    }
+    
+    #gauche h4 {
+        font-size: 0.85rem;
+    }
+    
+    #droite {
+        height: 60vh; /* AUGMENTE LA HAUTEUR POUR LE FORMULAIRE */
+        padding: 0.75rem;
+    }
+    
+    #login {
+        padding: 1.75rem 1.25rem;
+    
+        width: 650px;
+    }
+    
+    #email, #mdp {
+        margin-bottom: 1rem;
+    }
+    
+    #email input, #mdp input {
+        padding: 0.65rem 0.875rem;
+        font-size: 0.9rem;
+    }
+    
+    #login > div:last-child {
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+    }
+    
+    #login button {
+        width: 100%;
+        padding: 0.75rem;
+    }
+}
+
+/* Petit mobile (480px et moins) */
+@media (max-width: 480px) {
+    #gauche {
+        height: 35vh;
+        padding: 1rem;
+    }
+    
+    #gauche h2 {
+        font-size: 1.3rem;
+    }
+    
+    #gauche h4 {
+        font-size: 0.8rem;
+    }
+    
+    #droite {
+        height: 65vh;
+        padding: 0.5rem;
+    }
+    
+    #login {
+        padding: 1.5rem 1rem;
+        max-width: 100%;
+        border-radius: 12px;
+    }
+    
+    #email label, #mdp label {
+        font-size: 0.75rem;
+    }
+    
+    #email input, #mdp input {
+        padding: 0.6rem 0.75rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ===== CORRECTIONS FINALES POUR SCROLL ===== */
+
+/* EMPÊCHE ABSOLUMENT TOUT SCROLL */
+html, body, #page, #gauche, #droite, #login {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+    -webkit-overflow-scrolling: auto !important;
+}
+
+/* Pour iOS Safari - empêche le bounce */
+@supports (-webkit-touch-callout: none) {
+    html, body {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+}
+
+/* Empêche le zoom et autres gestes */
+body {
+    touch-action: none;
+}
+
+/* Empêche le scroll sur les inputs */
+#email input, #mdp input {
+    touch-action: none;
+}
+
+/* Mode sombre */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #0f172a;
+    }
+    
+    #page {
+        background: #0f172a;
+    }
+    
+    #droite {
+        background: #0f172a;
+    }
+    
+    #login {
+        background: #1e293b;
+        border-color: #334155;
+    }
+    
+    #email label, #mdp label {
+        color: #cbd5e1;
+    }
+    
+    #email input, #mdp input {
+        background: #334155;
+        border-color: #475569;
+        color: #f1f5f9;
+    }
+    
+    #login button:nth-child(2) {
+        background: #334155;
+        color: #cbd5e1;
+        border-color: #475569;
+    }
+}
